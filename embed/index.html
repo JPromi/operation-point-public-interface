@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <base href="../">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Embed Generator - Operation Point</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./embed/style.css">
+</head>
+<body>
+    <main>
+
+        <section class="type-selector">
+            <h2>Typ auswählen</h2>
+            <div class="list">
+                <button onclick="opeg.selectType('iframe')" class="embed-type-selector" data-type="iframe">
+                    <img src="https://maptimelex.github.io/monochromatic-maps/images/example-0.png">
+                    <span>iFrame</span>
+                </button>
+                <button onclick="opeg.selectType('vector')" class="embed-type-selector" data-type="vector">
+                    <img src="https://maptimelex.github.io/monochromatic-maps/images/example-0.png">
+                    <span>Vektor Bild</span>
+                </button>
+            </div>
+        </section>
+        
+        <section class="generator"></section>
+        
+    </main>
+
+    <script src="./embed/script.js"></script>
+</body>
+</html>

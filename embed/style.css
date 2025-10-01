@@ -1,0 +1,91 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', Arial, sans-serif;
+}
+
+body, html {
+    height: 100%;
+    min-height: 100vh;
+    width: 100%;
+}
+
+body {
+    background: #161a20;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 1400px;
+    min-height: 100%;
+    margin: 0 auto;
+    padding: 2rem;
+    background: #1f2937;
+}
+
+main > section > h2 {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #f3f4f6;
+    margin-bottom: 1rem;
+}
+
+main .type-selector {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+main .type-selector .list {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(22rem, 22rem));
+    gap: 1rem;
+}
+
+main .type-selector .list button {
+    height: 12rem;
+    border: 1px solid #374151;
+    background-color: #161a20;
+    display: flex;
+    flex-direction: column;
+    border-radius: .5rem;
+    overflow: hidden;
+    cursor: pointer;
+    opacity: .5;
+    transition: opacity 150ms ease-in-out;
+}
+
+main .type-selector .list button:hover,
+main .type-selector .list button:focus-visible,
+main .type-selector .list button.selected {
+    opacity: 1;
+}
+
+main .type-selector .list button * {
+    user-select: none;
+    pointer-events: none;
+}
+
+main .type-selector .list button img {
+    height: calc(100% - 2.5rem);
+    object-fit: cover;
+    background-color: #111827;
+}
+
+main .type-selector .list button span {
+    width: 100%;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    padding: 1rem .75rem;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #f3f4f6;
+    background-color: #111827;
+}
