@@ -29,8 +29,89 @@
             </div>
         </section>
         
-        <section class="generator"></section>
-        
+        <section class="generator" id="generator" data-embed-type="">
+            <h2>Generator</h2>
+            <div class="generator-container">
+                <div class="settings" id="embed-settings">
+
+                    <div class="form-group iframe-active">
+                        <h4>Größe</h4>
+                        <div class="field">
+                            <label for="width">Breite</label>
+                            <input type="number" id="width" value="600" onchange="opeg.settings.width = parseInt(this.value)">
+                        </div>
+                        <div class="field">
+                            <label for="height">Höhe</label>
+                            <input type="number" id="height" value="400" onchange="opeg.settings.height = parseInt(this.value)">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <h4>Daten</h4>
+                        <div class="field">
+                            <label for="accuracy">Genauigkeit</label>
+                            <select name="accuracy" id="accuracy" onchange="opeg.settings.source = this.value">
+                                <option value="country" selected>Land</option>
+                                <option value="federal-state">Bundesland</option>
+                            </select>
+                        </div>
+                        <div class="field" style="display: none;" id="federal-state-fields">
+                            <label for="federal-state">Bundesland</label>
+                            <select name="federal-state" id="federal-state" onchange="opeg.settings.federalState = this.value">
+                                <option value="la" selected>Niederösterreich</option>
+                                <option value="ua">Oberösterreich</option>
+                                <option value="st">Steiermark</option>
+                                <option value="ty">Tirol</option>
+                                <option value="bl">Burgenland</option>
+                                <option value="ka" disabled>Kärnten</option>
+                                <option value="sa" disabled>Salzburg</option>
+                                <option value="vb" disabled>Vorarlberg</option>
+                                <option value="vi" disabled>Wien</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="view-type">Ansicht</label>
+                            <select name="view-type" id="view-type" onchange="opeg.settings.viewType = this.value">
+                                <option value="map" selected>Karte</option>
+                                <option value="list" class="iframe-active">Liste</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group vector-active">
+                        <h3>Style</h3>
+                        <div class="field">
+                            <label for="style">Stil</label>
+                            <select name="style" id="style" onchange="opeg.params.style = this.value">
+                                <option value="dark" selected>Dunkel</option>
+                                <option value="light">Hell</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="outline">Umrandung</label>
+                            <input type="checkbox" name="outline" id="outline" onchange="opeg.params.stroke = this.checked">
+                        </div>
+                    </div>
+
+                </div>
+                <div class="preview" id="embed-preview">
+
+                </div>
+            </div>
+        </section>
+
+        <section class="embed-code">
+            <h2>Embed Code</h2>
+
+            <div class="embed-code-container">
+                <div class="options" id="embed-code-options">
+                    <button class="selected" data-type="html" onclick="opeg.embedCodeOutputOption.value = this.dataset.type">HTML Code</button>
+                    <button data-type="url" onclick="opeg.embedCodeOutputOption.value = this.dataset.type">URL</button>
+                </div>
+                <textarea id="embed-code-output" readonly onclick="opeg.selectAllInTextarea(this)"></textarea>
+            </div>
+        </section>
+
     </main>
 
     <script src="./embed/script.js"></script>
